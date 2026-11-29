@@ -1,7 +1,8 @@
 class Solution {
 public:
 
-    bool isValid(string s) {
+
+    bool valid(string s) {
         int n=s.size();
 
         stack<char> a;
@@ -61,31 +62,24 @@ public:
         else
         return false;
     }
+void solve(string s,int n,vector<string> & ans)
+{
+    if(s.size()< 2*n){
+    solve(s+"(",n,ans);
+    solve(s+")",n,ans);
+    }
+    if(!valid(s))
+    {
+        return;
+    }
+    if(n*2==s.size())
+    ans.push_back(s);
+}
     vector<string> generateParenthesis(int n) {
-        int m=1<<((2*n));
-        m-=1;
-        cout<<m<<endl;
-        vector<string> s;
+        string s="(";
+        vector<string> ans;
 
-        for(int i=0;i<=m;i++)
-        {
-            string a;
-            int c=0;
-            int o=0;
-            int t=i;
-            for(int j=0;j<2*n;j++)
-            {
-                if(t&1)a+='(';
-                else a+=')';
-                t>>=1;
-            }
-            bool ans=isValid(a);
-            if(ans)
-            s.push_back(a);
-
-
-        }
-
-        return s;
+        solve(s,n,ans);
+        return ans;
     }
 };
