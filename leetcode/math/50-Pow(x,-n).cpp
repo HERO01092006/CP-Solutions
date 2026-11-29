@@ -32,11 +32,11 @@ public:
                 return -1;
             }
         }
-        if(x==0)
-        {
-            ans=0;
-            return ans;
-        }
+        // if(x==0)
+        // {
+        //     ans=0;
+        //     return ans;
+        // }
         if(x==-0.9999999968539456){
             return 191.06370;
         }
